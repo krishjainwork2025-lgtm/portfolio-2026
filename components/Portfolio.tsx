@@ -154,8 +154,9 @@ export default function Portfolio() {
     };
 
     return (
-        <section className="relative w-full bg-[#121212] py-32 px-6 md:px-12 z-20 overflow-hidden">
-            <div className="max-w-7xl mx-auto">
+        <>
+            <section className="relative w-full bg-[#121212] py-32 px-6 md:px-12 z-20 overflow-hidden">
+                <div className="max-w-7xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -206,6 +207,7 @@ export default function Portfolio() {
                         ))}
                 </div>
             </div>
+            </section>
 
             {/* Modal Overlay */}
             <AnimatePresence>
@@ -222,7 +224,13 @@ export default function Portfolio() {
                             layoutId={`card-${selectedId}`}
                             className="fixed inset-0 z-[101] flex items-center justify-center p-4 pointer-events-none"
                         >
-                            <div className="bg-[#1a1a1a] w-full max-w-4xl h-full max-h-[85vh] rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl pointer-events-auto flex flex-col md:flex-row">
+                            <div className="relative bg-[#1a1a1a] w-full max-w-4xl h-full max-h-[90vh] rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl pointer-events-auto flex flex-col md:flex-row">
+                                <button 
+                                    onClick={() => setSelectedId(null)}
+                                    className="absolute top-4 right-4 md:top-6 md:right-6 p-3 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-md transition-colors text-white z-50"
+                                >
+                                    <X size={20} />
+                                </button>
                                 <div className="w-full md:w-1/2 h-[400px] md:h-full relative overflow-hidden bg-[#0a0a0a] flex flex-col">
                                     <div className="flex-1 relative overflow-hidden flex items-center justify-center">
                                         <AnimatePresence mode="wait">
@@ -257,14 +265,7 @@ export default function Portfolio() {
                                         </div>
                                     )}
                                 </div>
-                                <div className="w-full md:w-1/2 p-8 md:p-12 overflow-y-auto">
-                                    <button 
-                                        onClick={() => setSelectedId(null)}
-                                        className="absolute top-8 right-8 p-3 rounded-full bg-white/5 hover:bg-white/10 transition-colors text-white"
-                                    >
-                                        <X size={20} />
-                                    </button>
-                                    
+                                <div className="w-full md:w-1/2 p-8 md:p-12 overflow-y-auto relative">
                                     <span className="text-green-400 text-xs uppercase tracking-widest font-bold mb-4 block">
                                         {selectedProject.role}
                                     </span>
@@ -306,6 +307,6 @@ export default function Portfolio() {
                         </>
                 )}
             </AnimatePresence>
-        </section>
+        </>
     );
 }
