@@ -7,6 +7,7 @@ export default function Experience() {
         { title: "Marketing Intern", company: "PaperLab", location:"Melbourne, AU", date: "Feb 2025 - Present" },
         { title: "WorkHub Intern", company: "BMW Group", location:"Melbourne, AU", date: "Mar 2025 – June 2025" },
         { title: "Project Consultant", company: "KPMG Australia", location:"Melbourne, AU", date: "Mar 2025 – June 2025" },
+        { title: "Retail Assistant", company: "Woolworths", location:"Melbourne, AU", date: "Jan 2024 - Nov 2024" },
         { title: "Business Development Associate", company: "Exmart International", location:"Delhi, IN", date: "Nov 2023 – June 2025" },
     ];
 
@@ -139,7 +140,7 @@ export default function Experience() {
                     <div className="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-12 text-white/70">
                         <a href="mailto:Krishjainwork2025@gmail.com" className="text-xl md:text-2xl hover:text-white transition-colors">Krishjainwork2025@gmail.com</a>
                         <span className="hidden md:block text-white/20">|</span>
-                        <a href="https://www.linkedin.com/in/krishjain2023" target="_blank" rel="noopener noreferrer" className="text-xl md:text-2xl hover:text-white transition-colors">LinkedIn</a>
+                        <a href="https://www.linkedin.com/in/krishjain2023" target="_blank" rel="noopener noreferrer" className="text-xl md:text-2xl hover:text-white transition-colors">Check my Linkedin</a>
                         <span className="hidden md:block text-white/20">|</span>
                         <a href="tel:+61481329289" className="text-xl md:text-2xl hover:text-white transition-colors">+61 481 329 289</a>
                     </div>

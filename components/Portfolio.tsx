@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowRight } from "lucide-react";
 
@@ -23,11 +23,11 @@ const projects: Project[] = [
         id: 1,
         title: "EatClub Campaign",
         hook: "New campaign for EatClub Pantry",
-        description: "A strategic marketing and UI exploration for a food delivery giant's pantry expansion.",
+        description: "Developed a strategic expansion concept for EatClub as part of a university project, introducing a surplus food marketplace (“EatClub Pantry”) to reduce waste and unlock new revenue streams.",
         details: [
-            "Conceptualized app-based notification strategies for the EatClub Pantry service.",
-            "Designed UI flows for location-based searches and deal discovery.",
-            "Focused on seamless user onboarding and high-conversion pantry layouts."
+            "Identified a market opportunity in surplus food by analysing customer and vendor pain points, proposing a service to monetise unsold inventory while improving affordability and convenience.",
+            "Designed the MVP experience within the existing app, including pantry listings, geo-location based discovery, and real-time push notifications to drive on-the-go purchases.",
+            "Developed a go-to-market strategy covering pricing, vendor onboarding, and digital promotion, alongside a phased rollout plan to validate demand and scale."
         ],
         role: "Campaign Strategy",
         image: "/projects/eatclub/eatclub_logo_v2.png",
@@ -41,20 +41,19 @@ const projects: Project[] = [
     },
     {
         id: 2,
-        title: "Wavez Branding",
+        title: "Wavez – Branding & Digital Growth",
         hook: "Feel the buzz without the booze",
-        description: "Complete branding and growth strategy for a premium zero-alcohol beverage line.",
+        description: "Developed a brand and growth strategy for an adaptogen-based, zero-alcohol beverage targeting wellness-focused consumers",
         details: [
-            "Defined the core USP: 0% Alcohol, Zero Sugar, 9 Calories.",
-            "Allocated 10% of sales to the Dry July Foundation as a core social responsibility pivot.",
-            "Crafted the 'Dry July with Wavez' social campaign reaching thousands of health-conscious consumers."
+            "Defined the brand positioning and USP for a zero-alcohol beverage, identifying target segments (Gen Z & millennials) and aligning the product with the sober-curious and wellness trend.",
+            "Designed a full-funnel digital marketing strategy across Instagram and TikTok, including content planning, influencer collaborations, and a campaign-led activation (Dry July) to drive awareness and engagement.",
+            "Translated strategy into execution by outlining content systems, channel mix, and measurable KPIs to guide performance tracking and optimisation."
         ],
         role: "Branding & Growth",
         image: "/projects/wavez/wavez_cover_new.png",
         gallery: [
             "/projects/wavez/wavez_cover_new.png",
             "/projects/wavez/wavez_2.png",
-            "/projects/wavez/wavez_1.png",
             "/projects/wavez/wavez_3.png",
             "/projects/wavez/wavez_4.png"
         ],
@@ -65,20 +64,19 @@ const projects: Project[] = [
         id: 3,
         title: "SpoonFeed Startup",
         hook: "Recipe organization & calorie tracking app",
-        description: "Founding and developing an MVP for a SaaS platform simplifying meal planning.",
+        description: "Built and validated an MVP for a recipe organisation and meal planning platform, focused on improving everyday cooking experiences through better structure and usability.",
         details: [
-            "Currently in the MVP development stage within the Enactus Melbourne EnAccelerator.",
-            "Designed high-fidelity mockups in Figma with a focus on intuitive recipe cards.",
-            "Built features for meal planning and automated calorie tracking."
+            "Built SpoonFeed from scratch as part of a 12-week incubator (Enactus Melbourne EnAccelerator), taking the idea from concept to early MVP.",
+            "Conducted 20+ user interviews to identify pain points and validate a gap in recipe organisation, meal planning, and everyday cooking behaviour.",
+            "Designed and developed the product experience with a focus on simplicity, time-saving, and usability, and pitched the startup to an audience of 100+."
         ],
         role: "Founder / Product Design",
         image: "/projects/spoonfeed/spoonfeed_cover_new.png",
         gallery: [
             "/projects/spoonfeed/spoonfeed_cover_new.png",
-            "/projects/spoonfeed/spoonfeed_1.png",
-            "/projects/spoonfeed/spoonfeed_2.png",
             "/projects/spoonfeed/spoonfeed_3.png",
-            "/projects/spoonfeed_original.png"
+            "/projects/spoonfeed/spoonfeed_4.png",
+            "/projects/spoonfeed/spoonfeed_5.png"
         ],
         color: "from-orange-500 to-red-600",
         imageStyle: { scale: "1.02" }
@@ -87,12 +85,12 @@ const projects: Project[] = [
         id: 4,
         title: "PaperLab Internship",
         hook: "Accelerate Knowledge Workflows",
-        description: "UI/UX and branding for a VC-backed AI knowledge management platform.",
+        description: "Worked on UI/UX, branding, and growth at a VC-backed AI startup, collaborating closely with the founder and Head of Growth to improve product communication and user experience.",
         details: [
-            "Designing and SEO for the official PaperLab website.",
-            "Redesigned the homepage to improve onboarding and information accessibility.",
-            "Developed investor pitch decks and comprehensive design guidelines.",
-            "Created data visualization infographics for marketing and sales pipelines."
+            "Collaborated with the founder and Head of Growth on website redesign, UI/UX, and content to better communicate a highly technical product to its target audience.",
+            "Designed and optimised the company website (link), aligning structure, messaging, and SEO with a technical user base.",
+            "Created 30+ visual assets and content pieces for LinkedIn, driving product awareness, engagement, and reach.",
+            "Conducted 8+ competitive experiments analysing performance and output across tools, translating insights into high-performing LinkedIn content."
         ],
         role: "UI/UX & Branding",
         image: "/projects/paperlab/paperlab_cover_v2.png",
@@ -111,11 +109,11 @@ const projects: Project[] = [
         id: 5,
         title: "NoticeMe Designs",
         hook: "Visual Branding & UI Exploration",
-        description: "Experimental design project exploring fluid interfaces and high-level visual communication.",
+        description: "Worked with the design team at NoticeMe on experimental visual projects, creating digital artworks and exploring modern design styles across branding and interfaces.",
         details: [
-            "Explored abstract fluid wave patterns for modern digital brand identities.",
-            "Focused on refined font pairings and innovative typographic layouts.",
-            "Created a library of experimental visual assets for future UI patterns."
+            "Collaborated with the design team to create a range of visual assets and experimental artworks using Canva and Adobe Illustrator.",
+            "Explored composition, colour, and typography to design visually engaging and cohesive digital graphics.",
+            "Developed a stronger understanding of visual hierarchy, layout systems, and how design elements contribute to brand identity and user experience."
         ],
         role: "Visual Design",
         image: "/projects/noticeme/noticeme_1.png",
@@ -133,6 +131,18 @@ const projects: Project[] = [
 export default function Portfolio() {
     const [selectedId, setSelectedId] = useState<number | null>(null);
     const [activeImage, setActiveImage] = useState<string | null>(null);
+
+    useEffect(() => {
+        if (selectedId !== null) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+        
+        return () => {
+            document.body.style.overflow = '';
+        };
+    }, [selectedId]);
 
     const selectedProject = projects.find(p => p.id === selectedId);
 
