@@ -4,7 +4,8 @@ import InstagramCreator from './InstagramCreator';
 
 export default function Experience() {
     const experiences = [
-        { title: "Marketing Intern", company: "PaperLab", location:"Melbourne, AU", date: "Feb 2025 - Present" },
+        { title: "Sales Development Representative", company: "Canonical", location:"Melbourne, AU", date: "May 2026 - Present" },
+        { title: "Marketing Intern", company: "PaperLab", location:"Melbourne, AU", date: "Feb 2025 - April 2026" },
         { title: "WorkHub Intern", company: "BMW Group", location:"Melbourne, AU", date: "Mar 2025 – June 2025" },
         { title: "Project Consultant", company: "KPMG Australia", location:"Melbourne, AU", date: "Mar 2025 – June 2025" },
         { title: "Retail Assistant", company: "Woolworths", location:"Melbourne, AU", date: "Jan 2024 - Nov 2024" },
